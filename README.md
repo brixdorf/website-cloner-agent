@@ -2,14 +2,6 @@
 
 An AI-powered CLI tool that takes a website URL as input, scrapes its HTML, analyzes its design, and generates a working clone as a single HTML file — all autonomously through a reasoning loop.
 
-Built as Assignment 02 for the GenAI Engineering course.
-
----
-
-## Demo
-
-> Add your YouTube video link here
-
 ---
 
 ## What It Does
@@ -38,11 +30,11 @@ Each step is a JSON object. The agent does one step at a time, waits for the res
 
 ## Tools
 
-| Tool | What It Does |
-|---|---|
+| Tool           | What It Does                             |
+| -------------- | ---------------------------------------- |
 | `fetchWebsite` | Visits a URL and downloads its real HTML |
-| `writeFile` | Creates the output HTML file on disk |
-| `readFile` | Reads an existing file if needed |
+| `writeFile`    | Creates the output HTML file on disk     |
+| `readFile`     | Reads an existing file if needed         |
 
 ---
 
@@ -58,22 +50,26 @@ Each step is a JSON object. The agent does one step at a time, waits for the res
 ## Setup & Installation
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/your-username/website-cloner-agent
    cd website-cloner-agent
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
    ```
 
 3. Create a `.env` file in the root folder:
+
    ```
    NVIDIA_API_KEY=your_nvidia_nim_api_key_here
    ```
 
 4. Run the agent:
+
    ```bash
    node index.js
    ```

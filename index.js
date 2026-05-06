@@ -105,11 +105,11 @@ async function runAgent(url) {
     {
       role: "user",
       content: `Clone this website: ${url}\n\nBegin with the START step only.`,
-    }
+    },
   ];
 
   while (true) {
-    await new Promise(res => setTimeout(res, 1000));
+    await new Promise((res) => setTimeout(res, 1000));
 
     let result;
     try {
@@ -122,7 +122,7 @@ async function runAgent(url) {
     } catch (err) {
       if (err.status === 429 || err.status === 503) {
         console.log(`⚠️  API busy. Waiting 20 seconds...`);
-        await new Promise(res => setTimeout(res, 20000));
+        await new Promise((res) => setTimeout(res, 20000));
         continue;
       } else {
         throw err;
@@ -143,12 +143,16 @@ async function runAgent(url) {
 
     if (parsed.step === "START") {
       console.log("🚀 START:", parsed.content);
-      messages.push({ role: "user", content: "Continue. Respond with the next step only." });
-
+      messages.push({
+        role: "user",
+        content: "Continue. Respond with the next step only.",
+      });
     } else if (parsed.step === "THINK") {
       console.log("💭 THINK:", parsed.content);
-      messages.push({ role: "user", content: "Continue. Respond with the next step only." });
-
+      messages.push({
+        role: "user",
+        content: "Continue. Respond with the next step only.",
+      });
     } else if (parsed.step === "TOOL") {
       console.log(`🔧 TOOL: calling ${parsed.tool_name}`);
 
@@ -167,7 +171,8 @@ async function runAgent(url) {
         try {
           const argsObj = JSON.parse(parsed.tool_args);
           if (!argsObj.content || argsObj.content.length < 500) {
-            observeContent = "Error: File content was empty or too short. You MUST write the complete full HTML code in the content field. Do not use placeholders.";
+            observeContent =
+              "Error: File content was empty or too short. You MUST write the complete full HTML code in the content field. Do not use placeholders.";
             console.log("⚠️  File was empty, asking agent to retry...");
           } else {
             console.log("✅ OBSERVE:", observeContent);
@@ -181,15 +186,14 @@ async function runAgent(url) {
 
       messages.push({
         role: "user",
-        content: JSON.stringify({ step: "OBSERVE", content: observeContent }) +
-          "\n\nContinue. Respond with the next step only."
+        content:
+          JSON.stringify({ step: "OBSERVE", content: observeContent }) +
+          "\n\nContinue. Respond with the next step only.",
       });
-
     } else if (parsed.step === "OUTPUT") {
       console.log("\n✨ OUTPUT:", parsed.content);
       console.log("\n--- Agent Finished ---\n");
       break;
-
     } else {
       console.log("Unknown step:", parsed.step);
       break;
